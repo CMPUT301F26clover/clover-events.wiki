@@ -1,1 +1,29 @@
-Welcome to the clover-events wiki!
+Welcome to the wiki!
+
+## Project Problem Description
+
+We are building an Android campsite reservation app. Instead of racing to book popular campsites, entrants join a waiting list for a campsite's lottery, and the owner draws winners who are then notified and can reserve. See the Kanban board or product backlog linked below for features in progress!
+
+## Members
+
+| CCID | GitHub Username |
+|------|-----------------|
+| bjchohan | bushra-chohan |
+| seonheum | jacebaek1009 |
+| rishan | rishan-98 |
+| abdisal1 | abdisal1 |
+| duop | DuopID |
+| sbendig | seenbean4 |
+
+## Meetings
+
+- [[Meeting 1|Meeting-Minutes-1]]
+- [[Meeting 2|Meeting-Minutes-2]]
+
+## Project Milestones
+
+### Part 2:
+- [Product Backlog](PASTE_ISSUES_LINK) - lists all user stories (GitHub Issues)
+- [UI Mockups](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-User-Interface-Mockups) - diagrams of the main screens and dialogs
+- [Storyboard](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-Storyboards) - diagrams of app flows
+- [CRC Cards](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-CRC-Cards) - CRC cards for the main classes
