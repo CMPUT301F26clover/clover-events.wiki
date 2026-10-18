@@ -65,4 +65,15 @@ The owner creates a lottery for one or more campsites, setting the registration 
 
 The owner switches between the Active, Past and Cancelled reservation tabs. An active reservation can be rejected, which moves it to Cancelled, or the owner can message the entrant who reserved.
 
+
 <img width="900" alt="Manage reservations storyboard" src="https://github.com/user-attachments/assets/9db86aca-e8f5-483e-8b10-c96e02d663ff" />
+
+## Admin
+
+### Browse and moderate
+**User stories:** US 03.01.01, 03.02.01, 03.03.01, 03.04.01, 03.05.01, 03.06.01, 03.07.01, 03.08.01, 03.11.01, 03.12.01
+
+The admin moves between four tabs: Campsites, Profiles, Images and Logs. On Campsites, tapping Remove opens a confirmation popup, and confirming removes the campsite. Profiles and Images work the same way: the admin browses them and removes one with the same popup. The Profiles screen has Entrants and Owners tabs, so owners who violate app policy can be removed. The Logs screen has a Notifications tab and a Messages tab, showing everything owners have sent. The admin can also switch to the owner and entrant views from their own profile.
+
+<img width="900" alt="Admin storyboard" src="https://github.com/user-attachments/assets/2006d2bd-81a5-47d4-87d2-e683b230286b" />
+
