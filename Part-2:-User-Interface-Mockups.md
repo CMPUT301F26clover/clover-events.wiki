@@ -167,4 +167,10 @@ Conversation with an entrant who has reserved the campsite, opened from the Mess
 <td width="33%"></td>
 <td width="33%"></td>
 </tr>
+
+<td width="33%" valign="top">
+<img width="250" alt="Owner -sent notifications" src="https://github.com/user-attachments/assets/494b3bf8-7d8a-41d6-8c61-a9b3e6c72ae9" /><br>
+<b>Sent Notifications</b><br>
+Log of all notifications the owner has sent to lottery waitlists. (US 02.10.02)
+</td>
 </table>
