@@ -1,5 +1,3 @@
-# User Interface Mockups
-
 ## Entrant Screens
 
 <table>
