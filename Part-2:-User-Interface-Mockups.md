@@ -83,3 +83,88 @@ Camera view to scan a campsite's promotional QR code. A successful scan opens th
 <td width="33%"></td>
 </tr>
 </table>
+
+
+## Campsite Owner Screens
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="My campsites" src="https://github.com/user-attachments/assets/f416dfbe-8242-40e8-82fd-49a96331cfce" /><br>
+<b>My Campsites</b><br>
+List of the owner's campsites with an Add campsite button. Tap a campsite to open its details. (US 02.03.01, 02.01.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Register campsite (1)" src="https://github.com/user-attachments/assets/420d32f6-c814-44f4-86c6-b45a430c16c5" /><br>
+<b>Register Campsite</b><br>
+Form to register a campsite: name, location, price, max occupancy, picture, description and tags. (US 02.01.01, 02.01.02)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Edit campsite (1)" src="https://github.com/user-attachments/assets/f9a35cb5-cb64-4763-8e7d-b7ed08395999" /><br>
+<b>Edit Campsite</b><br>
+The same form, prefilled with the campsite's current details. Save Changes updates the listing. (US 02.01.03)
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="Campsite Detail Page" src="https://github.com/user-attachments/assets/cc87eebc-b3f6-4ee5-8422-e0c9f07c1dd8" /><br>
+<b>Campsite Details</b><br>
+Owner view of a campsite with its details, booked dates and the generated QR code. Buttons to Edit Campsite and Create Lottery. (US 02.01.04, 02.02.01, 02.06.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="My lotteries" src="https://github.com/user-attachments/assets/40dc7f11-93c0-4509-9cdd-0828530465ec" /><br>
+<b>Lotteries</b><br>
+The owner's lotteries with registration dates and status (open or drawn). Includes a lottery covering multiple campsites. (US 02.04.01, 02.04.02)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Create Lottery (2)" src="https://github.com/user-attachments/assets/f130e8c2-a106-4deb-a013-e1ea17daf971" /><br>
+<b>Create Lottery</b><br>
+Choose one or more campsites, set the registration period, booking period, number of winners and an optional waitlist capacity. Winners are drawn automatically when registration closes. (US 02.04.01 to 02.04.05, 02.04.07, 02.05.01)
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="Update lottery (1)" src="https://github.com/user-attachments/assets/c92cf53e-fd90-4f5c-9926-1ace2ec2096b" /><br>
+<b>Edit Lottery</b><br>
+The lottery form prefilled with current values, for updating a lottery listing. (US 02.04.06)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Lottery details" src="https://github.com/user-attachments/assets/86d3836f-b112-48c9-8c27-72b0ec5894c6" /><br>
+<b>Lottery Details</b><br>
+Lottery dates, number of winners and the list of entrants on the waitlist. Buttons to edit the lottery or send a notification. (US 02.09.01, 02.05.01, 02.04.06)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Send notification (2)" src="https://github.com/user-attachments/assets/a7c2590f-4c01-4923-b4c7-59457f629c94" /><br>
+<b>Send Notification</b><br>
+Write and send a message to all entrants on a lottery's waitlist. (US 02.10.01)
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="My reservations (2)" src="https://github.com/user-attachments/assets/80576f59-277b-4de4-a32c-b75f9199d18d" /><br>
+<b>Reservations (Active)</b><br>
+Active reservations on the owner's campsites. Each can be rejected or messaged. (US 02.07.01, 02.08.01, 02.12.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="My reservations - past" src="https://github.com/user-attachments/assets/ecaff578-23cb-47f3-b952-43770a51fea3" /><br>
+<b>Reservations (Past)</b><br>
+Completed reservations. (US 02.07.02)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="My reservations - cancelled" src="https://github.com/user-attachments/assets/9a0ed87e-eaa8-4313-84a5-39a9b078c2e7" /><br>
+<b>Reservations (Cancelled)</b><br>
+Reservations cancelled by the entrant or rejected by the owner. (US 02.07.03)
+</td>
+</tr>
+<tr>
+
+<td width="33%" valign="top">
+<img width="250" alt="Message User (1)" src="https://github.com/user-attachments/assets/f3fd20b4-dca7-497c-9734-57ae23f4222e" /><br>
+
+<b>Message Entrant</b><br>
+Conversation with an entrant who has reserved the campsite, opened from the Message button. (US 02.12.01)
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
