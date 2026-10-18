@@ -22,7 +22,7 @@ We are building an Android campsite reservation app. Instead of racing to book p
 
 ## Project Milestones
 
-### Part 2:
+### Part 1:
 - [Team.txt](https://github.com/CMPUT301F26clover/clover-events/blob/main/doc/team.txt) 
 
 ### Part 2:
