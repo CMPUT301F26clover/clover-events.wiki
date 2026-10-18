@@ -174,3 +174,53 @@ Log of all notifications the owner has sent to lottery waitlists. (US 02.10.02)
 
 
 </table>
+
+## Admin Screens
+
+The admin can also switch to the owner and entrant views from their own profile, so they can act as a campsite owner or entrant. (US 03.11.01)
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - campsites" src="https://github.com/user-attachments/assets/dc21889c-9a58-4626-8700-3e5cf7de92e1" /><br>
+<b>Browse Campsites</b><br>
+All registered campsites with their owner. Each campsite has a Remove button. (US 03.04.01, 03.01.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - campsites confirm deletion" src="https://github.com/user-attachments/assets/fa2666a3-89ec-4f2c-8fdf-d66108e0866d" /><br>
+<b>Remove Confirmation</b><br>
+Popup to confirm a removal, so listings, profiles and images aren't deleted by accident. (US 03.01.01, 03.02.01, 03.03.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - profiles" src="https://github.com/user-attachments/assets/1f4e1d21-10d3-454b-a667-df0997d821b7" /><br>
+<b>Browse Profiles (Entrants)</b><br>
+All entrant profiles, each with a Remove button. (US 03.05.01, 03.02.01)
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - profiles owners" src="https://github.com/user-attachments/assets/5a9b3ee1-c834-4697-8567-566615a56047" /><br>
+<b>Browse Profiles (Owners)</b><br>
+Campsite owners, with reported policy violations flagged. The admin can remove owners who violate app policy. (US 03.05.01, 03.07.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - Images" src="https://github.com/user-attachments/assets/511a6555-0bdd-443d-b393-1c5f0f122a5e" /><br>
+<b>Browse Images</b><br>
+All uploaded promo and profile images, each with a Remove button. (US 03.06.01, 03.03.01)
+</td>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - Logs" src="https://github.com/user-attachments/assets/75d6636f-0267-4a69-8eb7-0acaf959574b" /><br>
+<b>Logs (Notifications)</b><br>
+Log of all notifications sent by campsite owners. (US 03.08.01)
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img width="250" alt="Admin - Logs (1)" src="https://github.com/user-attachments/assets/c08089d2-1525-46b9-b821-4bbbccc7a376" /><br>
+<b>Logs (Messages)</b><br>
+Log of all messages from campsite owners to entrants who reserved their campsite. (US 03.12.01)
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
