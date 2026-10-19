@@ -1,6 +1,6 @@
-# Actors
+## Actors
 
-## User
+### User
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -10,7 +10,7 @@
 |  | UserRepository |
 |  | ImageAsset |
 
-## Entrant
+### Entrant
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -23,7 +23,7 @@
 |  | Notification |
 |  | UserRepository |
 
-## CampsiteOwner
+### CampsiteOwner
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -34,7 +34,7 @@
 | Message an entrant who reserved | Message |
 | Send notifications to waitlisted entrants | NotificationService |
 
-## Admin
+### Admin
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -46,9 +46,9 @@
 |  | NotificationLog |
 |  | Message |
 
-# Domain Model
+## Domain Model
 
-## Campsite
+### Campsite
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -60,14 +60,14 @@
 |  | AvailabilitySchedule |
 |  | QRCodeService |
 
-## GeoLocation
+### GeoLocation
 
 | Responsibilities | Collaborators |
 |---|---|
 | Store latitude, longitude, and address text | Campsite |
 | Calculate distance to a point for filtering and map view | CampsiteSearch |
 
-## Policy
+### Policy
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -75,7 +75,7 @@
 | Track whether an entrant acknowledged it before reserving | Reservation |
 | Provide the app-wide policy and guidelines | Entrant |
 
-## AvailabilitySchedule
+### AvailabilitySchedule
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -84,7 +84,7 @@
 | Report which dates are open for a given range | Lottery |
 |  | Entrant |
 
-## Lottery
+### Lottery
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -93,7 +93,7 @@
 | Validate and apply owner updates | LotteryDrawService |
 | Reject joins past capacity or outside the registration period | CampsiteOwner |
 
-## WaitingList
+### WaitingList
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -101,7 +101,7 @@
 | Add and remove entrants; enforce capacity | Entrant |
 | Provide the list to the owner | CampsiteOwner |
 
-## LotteryResult
+### LotteryResult
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -109,7 +109,7 @@
 | Offer bookable campsites and dates to a winner | Entrant |
 | Handle a decline | AvailabilitySchedule |
 
-## Reservation
+### Reservation
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -120,14 +120,14 @@
 | Export itself as CSV | NotificationService |
 |  | ReservationExporter |
 
-## Rating
+### Rating
 
 | Responsibilities | Collaborators |
 |---|---|
 | Hold score, optional comment, entrant, and campsite | Entrant |
 |  | Campsite |
 
-## Message
+### Message
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -136,14 +136,14 @@
 |  | Reservation |
 |  | Admin |
 
-## Notification
+### Notification
 
 | Responsibilities | Collaborators |
 |---|---|
 | Hold recipient, type (win, lose, confirmation, cancellation, owner message), text, timestamp, read state | Entrant |
 |  | NotificationLog |
 
-## ImageAsset
+### ImageAsset
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -152,9 +152,9 @@
 |  | Admin |
 |  | ImageRepository |
 
-# Services
+## Services
 
-## LotteryDrawService
+### LotteryDrawService
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -163,7 +163,7 @@
 | Trigger win and lose notifications | LotteryResult |
 | Open the booking period for winners | NotificationService |
 
-## NotificationService
+### NotificationService
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -171,7 +171,7 @@
 | Log every notification | User |
 |  | NotificationLog |
 
-## NotificationLog
+### NotificationLog
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -179,7 +179,7 @@
 |  | CampsiteOwner |
 |  | Admin |
 
-## CampsiteSearch
+### CampsiteSearch
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -188,27 +188,27 @@
 | Return the filtered list | AvailabilitySchedule |
 |  | Campsite |
 
-## QRCodeService
+### QRCodeService
 
 | Responsibilities | Collaborators |
 |---|---|
 | Generate a unique QR code for a campsite | Campsite |
 | Decode a scanned code to a campsite ID and open its details with the join option | CampsiteRepository |
 
-## ReservationExporter
+### ReservationExporter
 
 | Responsibilities | Collaborators |
 |---|---|
 | Produce a downloadable CSV of a reservation or cancellation | Reservation |
 
-## DeviceIdentityService
+### DeviceIdentityService
 
 | Responsibilities | Collaborators |
 |---|---|
 | Identify the user by device ID and create a profile on first launch | UserRepository |
 | Resolve the user's role (entrant, owner, admin) | User |
 
-# Controllers
+## Controllers
 
 ### CampsiteDetailsController
 
@@ -239,9 +239,9 @@
 |  | AvailabilitySchedule |
 |  | NotificationService |
 
-# Persistence
+## Persistence
 
-## Repository Layer
+### Repository Layer
 
 *UserRepository, CampsiteRepository, LotteryRepository, ReservationRepository, ImageRepository*
 
