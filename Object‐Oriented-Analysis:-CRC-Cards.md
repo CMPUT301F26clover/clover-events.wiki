@@ -208,6 +208,37 @@
 | Identify the user by device ID and create a profile on first launch | UserRepository |
 | Resolve the user's role (entrant, owner, admin) | User |
 
+# Controllers
+
+### CampsiteDetailsController
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load and display a campsite's details, rating, map location, and availability | Campsite |
+| Show whether the campsite has an active lottery | CampsiteRepository |
+| Handle the join waiting list action from the details screen | Lottery |
+| Handle the leave waiting list action if the entrant has already joined | WaitingList |
+| Open the details screen when a promotional QR code is scanned | Entrant |
+| Pass a new campsite rating to the entrant for saving | QRCodeService |
+|  | GeoLocation |
+|  | AvailabilitySchedule |
+|  | Rating |
+
+### LotteryController
+
+| Responsibilities | Collaborators |
+|---|---|
+| Collect and validate the owner's lottery form: campsites, registration period, booking period, number of winners, optional waitlist capacity | Lottery |
+| Create and update lottery listings | LotteryRepository |
+| Display a lottery's status and its waiting list to the owner | WaitingList |
+| Show a winner's available dates and campsites | LotteryResult |
+| Handle the winner's choice to reserve or decline | CampsiteOwner |
+| Require the entrant to confirm the campsite rules before the reservation is finalized | Entrant |
+|  | Reservation |
+|  | Policy |
+|  | AvailabilitySchedule |
+|  | NotificationService |
+
 # Persistence
 
 ## Repository Layer
