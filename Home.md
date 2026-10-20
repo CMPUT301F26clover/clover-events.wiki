@@ -26,7 +26,7 @@ We are building an Android campsite reservation app. Instead of racing to book p
 - [Team.txt](https://github.com/CMPUT301F26clover/clover-events/blob/main/doc/team.txt) 
 
 ### Part 2:
-- [Product Backlog](https://github.com/CMPUT301F26clover/clover-events/issues) - lists all user stories (GitHub Issues)
+- [Product Backlog](https://github.com/orgs/CMPUT301F26clover/projects/3/views/1) - lists all user stories (GitHub Issues)
 - [UI Mockups](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-User-Interface-Mockups) - diagrams of the main screens and dialogs
 - [Storyboard](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-Storyboards) - diagrams of app flows
 - [CRC Cards](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-CRC-Cards) - CRC cards for the main classes
