@@ -2,21 +2,19 @@
 
 ## Meeting 1 – [Project Part 2 Meeting]
 
-**Date:** October 13, 2026 
+**Date:** October 06, 2026 
 **Time:** [5pm]
 **Location / Format:** [In person during lab session]
 
 ### Agenda
-1. [Topic 1, New grading group grading schema]
-2. [Topic 2, Clarifications on Part 2 requirements]
-3. [Topic 3, Workload distribution]
+1. [Topic 1, Recall]
+2. [Topic 2, Part 2 Explanation]
 
 ### Discussion Summary
-- **[Topic 1]:** [Lab TA informed us about the new attendance marking schema, where all of the team members must be present in order to receive the participation mark.]
-- **[Topic 2]:** [Asked the lab ta for further clarification on Part 2 specifications in order to align the groups interpretation of the task. The TA explained how to use issues, wiki, and backlog on GitHub, as well as provided with exemplars from previous projects. eg: Type of software and minimality for the UI]
-- **[Topic 3]:** [Discussed within the group in order to assign roles to individual members according to their preferences and availability]
+- **[Topic 1]:** [Recalling what each individual in the group contributed to during that week.]
+- **[Topic 2]:** [The Lab TA gave the group a run through of how part two was going to look along with the tools to achieve the requirements. Including: Copy every user story from the problem description. - Use GitHub Issues per user story, label, and assign it to a team member. Add a story point estimate to each of the stories along with a risk level to each one. Make a Diagram/UI mockup. Using Figma, Draw.io, etc. Try to keep it bare bones but have all of the requirements. Use CRC cards to document initial OO analysis. Use Draw.io or any online tool. Do not use pen and paper. All of the diagrams and CRC cards can go in the GitHub wiki. Make consistent changes]
 
 ### Next Meeting
-**Date/Time:** [October 20 2026]
+**Date/Time:** [October 13 2026]
 
 ---
