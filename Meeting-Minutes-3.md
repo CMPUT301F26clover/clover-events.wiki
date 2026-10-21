@@ -4,6 +4,7 @@
 
 ## What we discussed with TA:
 - follow the halfway checkpoint we set to delegate issues to others
+
 Part 3:
 - use storyboard as guide to see what to implement first
 - delegate tabs to people (bigger tabs to pairs)
