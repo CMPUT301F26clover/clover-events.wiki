@@ -1,4 +1,4 @@
-Welcome to the wiki!
+Welcome to the Wiki!
 
 ## Project Problem Description
 
@@ -19,6 +19,7 @@ We are building an Android campsite reservation app. Instead of racing to book p
 
 - [[Meeting 1|Meeting-Minutes-1]]
 - [[Meeting 2|Meeting-Minutes-2]]
+- [[Meeting 3|Meeting-Minutes-3]]
 
 ## Project Milestones
 
