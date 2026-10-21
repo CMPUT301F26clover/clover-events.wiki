@@ -18,6 +18,8 @@ Part 3:
 	- eg. navigation test class
 - keep discussing about changes to stay aware of the codebase and reduce the amount of merge conflicts
 
+# Post-standup
+
 Immediate plan:
 - delegate issues
 
