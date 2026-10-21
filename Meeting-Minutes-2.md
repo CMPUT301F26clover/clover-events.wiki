@@ -1,6 +1,6 @@
 # Team Meeting Summaries
 
-## Meeting 1 – [Project Part 2 Meeting]
+## Meeting 2 – [Project Part 2 Meeting]
 
 **Date:** October 13, 2026 
 **Time:** [5pm]
