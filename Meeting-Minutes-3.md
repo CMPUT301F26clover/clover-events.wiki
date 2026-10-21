@@ -20,3 +20,16 @@ Part 3:
 
 Immediate plan:
 - delegate issues
+
+Delegation by user class/view:
+- Entrant: 3
+  - Sean
+  - Bushra
+  - Duop
+- Campsite Owner: 2
+  - Rishan
+  - Abdisalan
+- Admin: 1
+  - Jace
+
+Weekend Check-in meeting (discord)
