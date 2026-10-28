@@ -1,4 +1,4 @@
-Meeting 4: [Part 3] - 10-27-2026
+# Meeting 4: [Part 3] - 10-27-2026
 
 Fixing part 2 deliverables (first deliverable for part 3):
 - Update CRC card for part 2
