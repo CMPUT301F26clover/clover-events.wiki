@@ -1,6 +1,7 @@
 # Meeting 4: [Part 3] - 10-27-2026
 
 Fixing part 2 deliverables (first deliverable for part 3):
+- **look at feedback text file from part 2**
 - Update CRC card for part 2
   - lottery redraw not explicitly put as a card?
 
