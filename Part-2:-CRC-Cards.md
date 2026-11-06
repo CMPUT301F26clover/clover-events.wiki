@@ -92,6 +92,7 @@
 | Track state: open, drawn, booking, closed | WaitingList |
 | Validate and apply owner updates | LotteryDrawService |
 | Reject joins past capacity or outside the registration period | CampsiteOwner |
+| Reselect/redraw a lottery | |
 
 ### WaitingList
 
