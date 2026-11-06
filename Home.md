@@ -38,3 +38,6 @@ We are building an Android campsite reservation app. Instead of racing to book p
 - [Product Backlog](https://github.com/orgs/CMPUT301F26clover/projects/3/views/1) - lists all user stories (GitHub Issues)
 - [Sprint Planning and Reviews](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-3:-Sprint-Planning-and-Review) - details the Scrum team planning for the project
 - [Addressing PP2 Feedback](Addressing-PP2-Feedback) - how we addressed the feedback from PP2
+- [UML Diagram](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-3:-UML-Diagram) - association of different classes used in the app
+- [Storyboard](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-Storyboards) - diagrams of app flows, same as before.
+
