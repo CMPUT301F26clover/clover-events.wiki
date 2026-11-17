@@ -10,3 +10,4 @@
 - use nav bar from admin screen as foundation for all navigation
 - QR code (originally part of halfway checkpoint)
 - campsite owner (?)
+- sprint planning
