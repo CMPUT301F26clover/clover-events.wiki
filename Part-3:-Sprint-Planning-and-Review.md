@@ -51,14 +51,14 @@ The draw is not truly automatic yet; it runs when the owner opens the Lotteries 
 **Work completed**
 - Entrant able to join/leave waiting list
 - Draw service, tested for exact winner counts and for fewer entrants than winners
-- Lottery list and detail screens
+- Campsite list and detail screens
 
 **Work not completed**
 - Automatic draw that runs when the app is closed
 - Date picker for the lottery form
 
 **Current system state**
-An entrant can join a lottery for a campsite, and winners can be drawn.
+- An owner can create & update a campsite.
 
 # Sprint 3: Nov 1 - 6
 
