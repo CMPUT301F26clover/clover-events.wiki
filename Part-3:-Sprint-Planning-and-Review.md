@@ -90,3 +90,42 @@ See all issues with the half-way-checkpoint-completed tag for details on all com
 
 **Current system state**
 The admin section has a bottom bar with Campsites, Profiles and Images, and everything in it works on sample data. There is KDoc on the model classes and public methods, unit tests for the model and control classes, and intent tests for the lottery form and waitlist.
+
+# Sprint 4: Reading Week (Nov 10-17)
+
+## Planning Meeting
+### User stories planned and assigned (with estimated time cost)
+
+#### MERGE ASAP
+Abdisalan
+- finish whatever and push branch so we can merge ASAP
+
+## Plan
+- entrants and campsite owner role will be default and open to anyone through their profile screen to switch between views
+- admin role will be hard coded into database (can test and debug this only with firestore access)
+- use admin screen navigation bar as default navigation method across all screens (general template for consistency)
+- QR code implementation (delegate to 1 or 2 people)
+- *** add issues from course website (recently updated) ***
+
+### Entrant
+- User stories:
+  - Current and past reservations screens (01.06.01 and 01.06.02) - Bushra
+  - Filter campsite by location/date/guests and view those (01.01.02 and 01.01.03) - Sean
+  - Make sure notifications actually push to device when win and lose lottery (01.03.01, 01.03.02) - TBD
+  - Viewing available dates after winning campsite (01.04.01) - TBD
+  - Pick and choose which campsites to reserve and dates to reserve (from alerts screen) (01.04.02) - TBD
+  - Ability to decline reservation after winning lottery (01.04.03) - TBD
+  - Receive confirmation of reservation (of closed lottery) (01.05.01) - TBD
+  - Receive reservations by notification/downloadable CSV - TBD
+    - put this under alerts by your confirmed reservation
+
+### Campsite Owner
+- Rishan
+  - 
+- Abdisalan
+  - 
+
+### Admin
+- Jace
+  - 
+
