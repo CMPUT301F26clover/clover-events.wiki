@@ -21,7 +21,8 @@ We are building an Android campsite reservation app. Instead of racing to book p
 - [[Meeting 2|Meeting-Minutes-2]]
 - [[Meeting 3|Meeting-Minutes-3]]
 - [[Meeting 4|Meeting-Minutes-4]]
-
+- [[Meeting 4|Meeting-Minutes-5]]
+- [[Meeting 4|Meeting-Minutes-6]]
 
 ## Project Milestones
 
