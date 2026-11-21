@@ -128,10 +128,8 @@ Abdisalan
   - Entrants confirm they read campsite rules before reserving (02.11.01) - Rishan
   - Message a user reserving my campsite (02.12.01) - Rishan
   - List multiple campsites in one lottery (02.04.02) - Abdisalan
-  - Update lottery listing (02.04.06) - Abdisalan
   - Optionally cap waitlist size (02.04.07) - Abdisalan
   - System automatically draws winners after registration ends (02.05.01) - Abdisalan
-  - View entrants on my lottery waitlist (02.09.01) - Abdisalan
   - Send notifications to waitlisted entrants (02.10.01) - Abdisalan
   - View notifications I have sent (02.10.02) - Abdisalan
 
