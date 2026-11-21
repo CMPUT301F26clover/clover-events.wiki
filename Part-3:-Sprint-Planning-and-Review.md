@@ -120,10 +120,20 @@ Abdisalan
     - put this under alerts by your confirmed reservation
 
 ### Campsite Owner
-- Rishan
-  - 
-- Abdisalan
-  - 
+- User stories:
+  - Finish campsite details: tags, map location, promo image (02.01.02) - Rishan
+  - View currently booked dates for my campsite (02.06.01) - Rishan
+  - View active, past, and cancelled reservations (02.07.01, 02.07.02, 02.07.03) - Rishan
+  - Reject a reservation (02.08.01) - Rishan
+  - Entrants confirm they read campsite rules before reserving (02.11.01) - Rishan
+  - Message a user reserving my campsite (02.12.01) - Rishan
+  - List multiple campsites in one lottery (02.04.02) - Abdisalan
+  - Update lottery listing (02.04.06) - Abdisalan
+  - Optionally cap waitlist size (02.04.07) - Abdisalan
+  - System automatically draws winners after registration ends (02.05.01) - Abdisalan
+  - View entrants on my lottery waitlist (02.09.01) - Abdisalan
+  - Send notifications to waitlisted entrants (02.10.01) - Abdisalan
+  - View notifications I have sent (02.10.02) - Abdisalan
 
 ### Admin
 - Jace
