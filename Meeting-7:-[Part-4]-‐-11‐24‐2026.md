@@ -1,4 +1,5 @@
 - able to push to main with failing checks: fixed
+- get a Zoom meeting and a testing session in before the demo
 
 # Deadline/presentation info
 - project due this Monday
