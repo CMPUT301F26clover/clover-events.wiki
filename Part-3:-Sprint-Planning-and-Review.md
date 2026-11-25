@@ -137,3 +137,59 @@ Abdisalan
 - Jace
   - 
 
+# Sprint 5: Nov 18-24
+## Planning Meeting
+### Scope division
+
+Sean: Details, Filtering and QR code behavior 
+#30 : provide complete campsite details
+#4 : campsite filtering 
+#5 : view filtered campsites 
+#33 : generate QR code 
+#27 : discover campsite by scanning 
+
+Abdisalan: Notification Behavior
+BLOCKER#42 : Automatically draw lottery winners
+#11 : Receive a winning notification
+#12 : Receive a losing notification
+#25 : Opt out of notifications
+#49 : Notify a lottery waitlist
+#50 : View sent notifications
+#60 : Inspect notification logs
+#101 : Receive device push notifications
+
+Duop: Multi-lottery, policy-enforcement, Entrant side invitation behavior
+#109 : Collaborate on a multi-owner lottery
+#51 : Accept campsite rules before booking
+#16 : View reservation confirmation (Can be moved to Engineer D)
+#13 : View dates available to a winner 
+#14 : Choose among multiple lottery wins 
+#15 : Decline a winning opportunity 
+
+Rishan: Reservation Behavior
+#18 : View my active reservations
+#19 : View my reservation history
+#20 : Cancel my reservation
+#17 : Receive and download reservation confirmation
+#21 : Receive and download cancellation confirmation
+#43 : View booked dates
+#44 : View active owner reservations
+#45 : View past owner reservations
+#46 : View cancelled owner reservations
+#47 : Reject a reservation
+
+Bushra: Social/Interactive Behavior 
+#104 : Message a campsite owner
+#52 : Message a reserving entrant
+#62 : Inspect owner-to-entrant messages
+#28 : Rate a campsite
+#103 : Review a campsite
+
+Jace: Admin Behavior 
+#102 : Manage my profile image
+#54 : Remove an entrant profile
+#59 : Remove a campsite owner
+#58 : Browse uploaded images
+#55 : Remove uploaded images
+#61 : Use multiple roles with one admin profile
+#26 : Read app policies and guidelines
