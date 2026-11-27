@@ -49,5 +49,5 @@ We are building an Android campsite reservation app. Instead of racing to book p
 - [Product Backlog](https://github.com/orgs/CMPUT301F26clover/projects/3/views/1) - lists all user stories (GitHub Issues)
 - [UI Mockup]() - diagrams of app screens.
 - [Storyboard]() - diagrams of app flows.
-- [Sprint Planning and Reviews]() - details the Scrum team planning for the project.
+- [Sprint Planning and Reviews](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-4:-Sprint-Planning-and-Reviews) - details the Scrum team planning for the project.
 
