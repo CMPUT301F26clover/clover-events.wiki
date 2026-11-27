@@ -23,7 +23,7 @@ We are building an Android campsite reservation app. Instead of racing to book p
 - [[Meeting 4|Meeting-Minutes-4]]
 - [[Meeting 5|Meeting-Minutes-5]]
 - [[Meeting 6|Meeting-Minutes-6]]
-- [[Meeting 7|Meeting-Minutes-7: [Part 4] ‐ 11‐24‐2026]]
+- [Meeting 7](https://github.com/CMPUT301F26clover/clover-events/wiki/Meeting-Minutes-7%3A-%5BPart-4%5D-%E2%80%90-11%E2%80%9024%E2%80%902026)
 
 ## Project Milestones
 
