@@ -46,7 +46,7 @@ We are building an Android campsite reservation app. Instead of racing to book p
 ### Part 4:
 - [Addressing PP3 Feedback]() - how we addressed the feedback from PP3
 - [UML Diagram]() - association of different classes used in the app
-- [Product Backlog]() - lists all user stories (GitHub Issues)
+- [Product Backlog](https://github.com/orgs/CMPUT301F26clover/projects/3/views/1) - lists all user stories (GitHub Issues)
 - [UI Mockup]() - diagrams of app screens.
 - [Storyboard]() - diagrams of app flows.
 - [Sprint Planning and Reviews]() - details the Scrum team planning for the project.
