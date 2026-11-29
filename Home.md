@@ -44,7 +44,7 @@ We are building an Android campsite reservation app. Instead of racing to book p
 - [Storyboard](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-2:-Storyboards) - diagrams of app flows, same as before.
 
 ### Part 4:
-- [Addressing PP3 Feedback]() - how we addressed the feedback from PP3
+- [Addressing PP3 Feedback](https://github.com/CMPUT301F26clover/clover-events/wiki/Part-4:-Addressing-PP3-Feedback) - how we addressed the feedback from PP3
 - [UML Diagram]() - association of different classes used in the app
 - [Product Backlog](https://github.com/orgs/CMPUT301F26clover/projects/3/views/1) - lists all user stories (GitHub Issues)
 - [UI Mockup]() - diagrams of app screens.
