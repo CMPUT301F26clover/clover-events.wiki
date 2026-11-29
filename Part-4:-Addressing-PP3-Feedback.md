@@ -1,5 +1,3 @@
-# Addressing Project Part 3 Feedback
-
 This page lists each point raised in the TA's feedback on Project Part 3 (halfway checkpoint) and how we addressed it for Project Part 4.
 
 ## Backlog and halfway checkpoint
