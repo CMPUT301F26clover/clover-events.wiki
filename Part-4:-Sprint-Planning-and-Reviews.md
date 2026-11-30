@@ -44,7 +44,11 @@ Abdisalan
 - Jace
   - 
 
-# Sprint 5: Nov 18-30
+# Sprint 5: Nov 18-24
+## Planning Meeting
+Finish the assigned stories agreed upon in Sprint 4. 
+
+# Sprint 6: Nov 25-30
 ## Planning Meeting
 ### Scope division
 
