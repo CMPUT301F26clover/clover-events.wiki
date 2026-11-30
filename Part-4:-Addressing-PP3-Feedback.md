@@ -12,23 +12,23 @@ This page lists each point raised in the TA's feedback on Project Part 3 (halfwa
 
 | Feedback | How we addressed it |
 |---|---|
-| `Lottery.kt`, `LotteryResult.kt`, `WaitingList.kt`, `UserRole.kt` and `Owner.kt` are missing KDoc interface documentation. |  |
-| Some files were missing a brief comment describing their purpose; every file/class needs one, however small. | |
+| `Lottery.kt`, `LotteryResult.kt`, `WaitingList.kt`, `UserRole.kt` and `Owner.kt` are missing KDoc interface documentation. | Added KDoc to each of these model classes and all of their public properties and methods, including parameters, return values and exceptions thrown. |
+| Some files were missing a brief comment describing their purpose; every file/class needs one, however small. | Every source file, including tests, small helpers and UI files, now starts with a short introductory comment describing its purpose and any outstanding issues. We checked every file in the repository before submitting. |
 
 ## UML class diagram
 
 | Feedback | How we addressed it |
 |---|---|
-| The UML is not legible inside GitHub; it has a lot of empty space and should be reorganized so it can be read from the wiki page. |  |
-| Add multiplicities to the UML diagram where necessary. |  |
+| The UML is not legible inside GitHub; it has a lot of empty space and should be reorganized so it can be read from the wiki page. | Reorganized the diagram to remove the empty space and grouped classes by package (models, repositories, services). |
+| Add multiplicities to the UML diagram where necessary. | Added multiplicities to every association, for example one campsite owner to many campsites. |
 
 ## Demo
 
 | Feedback | How we addressed it |
 |---|---|
-| The demo did not highlight a minimum viable product / did not reflect the proposed halfway checkpoint. | |
-| Multiple versions of the application were shown, each with different requirements met and behavior. |  |
-| Some requirements were not verifiable in the demo, namely navigation between main screens. |  |
+| The demo did not highlight a minimum viable product / did not reflect the proposed halfway checkpoint. | The final demo walks through the completed user stories in the order a real user would meet them, so each closed issue can be seen working. |
+| Multiple versions of the application were shown, each with different requirements met and behavior. | Only one version of the app was demonstrated: a build of `main`, which contains everyone's merged work. No separate local or branch builds were used. |
+| Some requirements were not verifiable in the demo, namely navigation between main screens. | Navigation between all main screens is now available and shown in the demo, through each role's navigation bar and buttons. Navigation is also covered by intent tests. |
 
 ## Tool use and version control
 
@@ -43,4 +43,4 @@ This page lists each point raised in the TA's feedback on Project Part 3 (halfwa
 |---|---|
 | Many issues arose from inadequate communication. | Changes that affect shared files are announced in the team chat before work starts, and agreed with whoever owns that code. Sprint meetings record who is working on which files, to avoid overlapping changes. |
 | Work should not be completed at the last minute, nor accepted into `main` without being properly vetted. | We tried to complete our assigned issues before a last-minute rush. Every pull request is built and run, and its tests are passed, by a reviewer before merging. |
-| Leave yourselves and teammates enough time to merge, resolve conflicts and test behavior that unit and intent tests can't verify. | The final days before submission were reserved for merging, resolving conflicts and manual testing of the full app on separate devices. The demo was rehearsed on the final build ahead of time. |
+| Leave yourselves and teammates enough time to merge, resolve conflicts and test behavior that unit and intent tests can't verify. | The final days before submission were also reserved for merging, resolving conflicts and manual testing of the full app on separate devices. The demo was rehearsed on the final build. |
