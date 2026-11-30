@@ -1,3 +1,3 @@
 UML Diagram
 
-<img width="1300" alt="Class diagram"  src="https://github.com/user-attachments/assets/00d94511-1eb9-4655-908e-2b1ab4bb72ef" />
+<img width="1300" alt="Class diagram"  src="https://github.com/user-attachments/assets/05a9c139-3ce7-43d2-a49e-9affadd16e70" />
