@@ -13,7 +13,7 @@ This page lists each point raised in the TA's feedback on Project Part 3 (halfwa
 | Feedback | How we addressed it |
 |---|---|
 | `Lottery.kt`, `LotteryResult.kt`, `WaitingList.kt`, `UserRole.kt` and `Owner.kt` are missing KDoc interface documentation. |  |
-| Some files were missing a brief comment describing their purpose; every file/class needs one, however small. | Every source file, including tests, small helpers and UI files, now starts with a short introductory comment describing its purpose and any outstanding issues. We checked every file in the repository before submitting. |
+| Some files were missing a brief comment describing their purpose; every file/class needs one, however small. | |
 
 ## UML class diagram
 
