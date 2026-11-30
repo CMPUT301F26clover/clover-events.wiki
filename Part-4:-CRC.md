@@ -4,46 +4,49 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Search and filter campsites; view summaries and details | Entrant profile |
+| Search and filter campsites by text, location, dates and guest count; view summaries and details | Entrant profile |
 | Join and leave lottery waiting lists | Campsite |
-| Receive lottery notifications | CampsiteSearch |
-| View winning offers, choose a campsite and dates, reserve, or decline | Lottery |
-| Receive reservation and cancellation confirmations | WaitingList |
-| View and cancel reservations | LotteryResult |
+| Receive lottery, waitlist, reservation and cancellation notifications | CampsitesScreen |
+| Opt out of notifications | Lottery |
+| View wins, choose a campsite and nights, reserve, or decline | WaitingList |
+| View reservation and cancellation confirmations and download them as CSV | CampsiteOffer |
+| View active, past and cancelled reservations, and cancel a reservation | WinsRepository |
 | Update personal information and profile image | Reservation |
 | Delete the entrant profile | Review |
-| Opt out of notifications and view app policy | Message |
+| View the app policy and guidelines | Message |
 | Scan promotional QR codes | NotificationService |
-| Rate and review campsites | DeviceId |
-| Message an owner about a reservation | ImageAsset |
+| Rate and review campsites after a stay | DeviceId |
+| Message an owner about a reservation | ProfileImageUpload |
+|  | EntrantRemovalService |
 |  | CampsiteQrCode |
 |  | ReservationCsv |
+|  | PolicySection |
 
 ### CampsiteOwner
 
 | Responsibilities | Collaborators |
 |---|---|
-| Register, update, view, and list campsites | Campsite |
-| Provide campsite details, map location, image, and tags | CampsiteRepository |
-| Set availability and view booked dates | AvailabilitySchedule |
-| Generate a promotional QR code | CampsiteQrCode |
-| Create and update lotteries for one or more campsites, including those belonging to other owners | Lottery |
-| Set lottery periods, winner count, and optional waitlist capacity | WaitingList |
-| Have winners drawn automatically | LotteryDrawService |
-| View and reject reservations | Reservation |
+| Register, update, view and list campsites | Campsite |
+| Provide campsite details, map location, image, tags and rules | CampsiteRepository |
+| Set available dates and view booked dates | CampsiteImageUpload |
+| Generate and download a promotional QR code | CampsiteQrCode |
+| Create and update lotteries for one or more of their campsites | Lottery |
+| Invite other owners to a lottery, or accept or decline an invitation and list their own campsites in a shared lottery | WaitingList |
+| Set lottery periods, winner count and optional waitlist capacity | LotteryDrawService |
+| Have winners drawn automatically when registration ends, or draw early | Reservation |
 | View lottery waiting lists | NotificationService |
-| Notify waitlisted entrants and view sent notifications | NotificationLog |
-| Require acknowledgement of campsite rules and policies | Policy |
-| Message an entrant about a reservation | Message |
+| Notify waitlisted entrants and view sent notifications | NotificationRepository |
+| View reservations for their own campsites and reject them | Message |
+| Message an entrant about a reservation | ReservationNotices |
 
 ### Admin
 
 | Responsibilities | Collaborators |
 |---|---|
-| Browse and remove campsites, profiles, and images | Campsite |
+| Browse and remove campsites, entrant and owner profiles, and campsite images | Campsite |
 | Remove owners who violate app policy | Entrant profile |
-| Review notification and owner-message logs | Owner profile |
-| Remove ratings and reviews that violate app policy | ImageAsset |
+| Review the notification log and the owner–entrant message log | Owner profile |
+| Remove ratings and reviews that violate app policy | CampsiteImageStorage |
 | Also act as an owner and/or entrant | NotificationLog |
 |  | MessageLog |
 |  | Review |
@@ -52,73 +55,76 @@
 
 # Domain Model
 
-### Entrant Profile
+### Entrant profile (Entrant)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold ID, name, email, phone, notification preference, and profile image | Entrant |
+| Hold ID, name, email, phone, notification preference and profile image URL | Entrant |
 | Support profile updates and deletion | EntrantRepository |
 |  | DeviceId |
-|  | ImageAsset |
+|  | ProfileImageUpload |
 |  | NotificationService |
+|  | EntrantRemovalService |
 
-### Owner Profile
+### Owner profile (Owner)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold owner ID and contact information | CampsiteOwner |
+| Hold owner ID, name, email and phone | CampsiteOwner |
 | Support profile updates and removal | OwnerRepository |
-|  | SharedProfileSaver |
+| Supply the owner's name to entrants and to shared-lottery invitations | SharedProfileSaver |
 |  | UserRole |
 
 ### UserRole
 
 | Responsibilities | Collaborators |
 |---|---|
-| Represent entrant, owner, and admin roles | DeviceId |
-| Resolve the roles available to a user | UserAccountRepository |
-| Support multiple roles for one user | MainActivity |
+| Represent entrant, owner and admin roles | DeviceId |
+| Resolve the roles available to a device | UserAccountRepository |
+| Support multiple roles for one user, chosen on the prompt screen | MainActivity |
+|  | PromptScreen |
 
 ### Campsite
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold name, description, amenities, location, occupancy, price, tags, rules, cancellation policy, owner, and image | CampsiteOwner |
-| Provide availability and rating information | CampsiteRepository |
-| Supply summary and detail information | AvailabilitySchedule |
-| Be identifiable by a promotional QR code | Policy |
-|  | ImageAsset |
+| Hold name, description, location, latitude and longitude, maximum occupancy, price, rating, tags, rules, owner, image URL and available dates | CampsiteOwner |
+| Supply summary and detail information | CampsiteRepository |
+| Be identifiable by a promotional QR code | StayNights |
 |  | Review |
 |  | CampsiteQrCode |
 |  | Lottery |
 
-### AvailabilitySchedule
+### StayNights (availability)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold dates made available by an owner | Campsite |
-| Identify booked and open dates | Reservation |
-| Support first-come, first-served booking | CampsiteOffer |
-| Release dates after cancellation or rejection | CampsiteSearch |
+| Work out the nights a winner can reserve: the campsite's available dates that are not past and not booked | Campsite |
+| Check that every night of a chosen stay is free | CampsiteOffer |
+| Count and list the nights of a stay | Reservation |
+| Booked nights are kept per campsite and night so each night is booked once, first come first served | FirestoreWinsRepo |
+| Booked nights are released when a reservation is cancelled or rejected | FirestoreReservationRecordRepo |
+|  | ReserveRules |
 
-### Policy
+### PolicySection (app policy)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Provide app-wide policy and guidelines | Entrant |
-| Hold campsite rules and cancellation policy | Campsite |
-| Support acknowledgement before reservation | Reservation |
+| Hold the app-wide policy and guidelines shown to entrants | Entrant |
+| Campsite-specific rules are held by Campsite.rules and must be accepted before reserving | AppPolicyScreen |
+|  | Campsite |
 
 ### Lottery
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold one or more campsites, including campsites from multiple owners | Campsite |
-| Hold registration and booking periods, winner count, and optional waitlist capacity | CampsiteOwner |
-| Track state, draw number, winners, and losers | WaitingList |
-| Validate configuration, updates, joins, and departures | LotteryResult |
-| Support draws and redraws | LotteryRepository |
-|  | LotteryDrawService |
+| Hold one or more campsites, including campsites listed by partner owners in a shared lottery | Campsite |
+| Hold invited owners and partner owners | CampsiteOwner |
+| Hold registration and booking periods, winner count and optional waitlist capacity | WaitingList |
+| Track state, draw number, winners and losers | LotteryResult |
+| Validate configuration, updates, joins, departures, invitations and partner campsite changes | LotteryRepository |
+| Support draws and redraws | LotteryDrawService |
+|  | LotteryDocuments |
 
 ### WaitingList
 
@@ -126,26 +132,24 @@
 |---|---|
 | Hold entrants and join timestamps for a lottery | Lottery |
 | Add and remove entrants and enforce capacity | Entrant |
-| Provide the list to relevant owners | CampsiteOwner |
+| Provide the list to the lottery's owner and partner owners only | CampsiteOwner |
 |  | LotteryRepository |
 
 ### LotteryResult
 
 | Responsibilities | Collaborators |
 |---|---|
-| Record winners and losers for a draw | Lottery |
-| Support a winner’s opportunity and response | Entrant |
-| Preserve draw history | CampsiteOffer |
-|  | LotteryRepository |
+| Record winners and losers for each draw | Lottery |
+| Preserve draw history | LotteryRepository |
 |  | NotificationService |
 
 ### CampsiteOffer
 
 | Responsibilities | Collaborators |
 |---|---|
-| Present eligible campsites, available dates, and rules to a winner | LotteryResult |
-| Support reservation or decline | Campsite |
-|  | AvailabilitySchedule |
+| Present one campsite from a win, its free nights, price and rules | Lottery |
+| Hold the lottery, draw number and booking period of the win | Campsite |
+| Support reservation or decline | StayNights |
 |  | WinsRepository |
 |  | Reservation |
 
@@ -153,14 +157,14 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold entrant, campsite, dates, status, and rules acknowledgement | Entrant |
-| Represent active, past, cancelled, or rejected reservations | Campsite |
-| Support creation after rules acknowledgement | CampsiteOwner |
-| Support cancellation and rejection | Policy |
-| Supply data for confirmations, CSV, messaging, and reviews | AvailabilitySchedule |
-|  | ReservationRecordRepository |
+| Hold entrant, campsite, owner, dates, status, rules acceptance and the lottery win it came from | Entrant |
+| Represent active, past, cancelled or rejected reservations | Campsite |
+| Be created from a win after the rules are accepted | CampsiteOwner |
+| Support cancellation by the entrant and rejection by the owner | StayNights |
+| Supply data for confirmations, CSV, messaging and reviews | ReservationRecordRepository |
+|  | WinsRepository |
 |  | ReservationCsv |
-|  | NotificationService |
+|  | ReservationNotices |
 |  | Message |
 |  | Review |
 
@@ -169,18 +173,19 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Hold a rating and optional written review | Entrant |
-| Associate the review with an entrant, campsite, and reservation | Campsite |
+| Associate the review with an entrant and campsite | Campsite |
 | Support display and average-rating calculation | Reservation |
 | Support admin removal | ReviewRepository |
+|  | ReviewRules |
 |  | Admin |
 
 ### Message
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold reservation, participants, sender role, text, and timestamp | Entrant |
+| Hold reservation, campsite, entrant, owner, sender role, text and timestamp | Entrant |
 | Support communication between entrant and owner | CampsiteOwner |
-| Support admin review | Reservation |
+|  | Reservation |
 |  | MessageRepository |
 |  | MessageLog |
 
@@ -188,28 +193,29 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold recipient, sender, type, message, timestamp, and status | Entrant |
-| Represent lottery, waitlist, reservation, and cancellation notifications | Lottery |
-|  | Reservation |
+| Hold recipient, sender, lottery, campsite, type, message, timestamp and status (sent or opted out) | Entrant |
+| Represent lottery win and loss, owner waitlist, reservation confirmed and reservation cancelled notifications | Lottery |
+| Be shown to the entrant as an alert and a push notification | Reservation |
 |  | NotificationService |
 |  | NotificationLog |
+|  | Alert |
+|  | PushNotifier |
 
-### ImageAsset
+### Alert
 
 | Responsibilities | Collaborators |
 |---|---|
-| Represent a campsite promotional image or entrant profile image | Campsite |
-| Support upload, replacement, display, and removal | Entrant profile |
-| Support admin browsing and removal | ImageRepository |
-|  | Admin |
+| Represent one notification on the entrant's Alerts screen | Notification |
+|  | AlertRepository |
+|  | AlertsScreen |
 
 ### NotificationLog
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store notification records for owner and admin review | Notification |
+| Store a record of every notification, sent or not sent (opted out), for admin review | Notification |
 |  | NotificationLogRepository |
-|  | CampsiteOwner |
+|  | NotificationService |
 |  | Admin |
 
 ### MessageLog
@@ -227,9 +233,9 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Automatically draw winners after registration ends | Lottery |
-| Save results and support redraws | WaitingList |
-| Trigger win and loss notifications | LotteryResult |
-|  | LotteryRepository |
+| Draw early when the owner asks, and support redraws | WaitingList |
+| Save results | LotteryResult |
+| Trigger win and loss notifications | LotteryRepository |
 |  | NotificationService |
 |  | LotteryMonitor |
 
@@ -237,7 +243,7 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Manage lottery monitors | Lottery |
+| Keep one draw monitor running per unclosed lottery | Lottery |
 | Stop monitors that are no longer needed | LotteryDrawService |
 |  | OwnerApp |
 
@@ -245,22 +251,28 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Send lottery and owner waitlist notifications | Notification |
-| Support reservation and cancellation confirmations | Entrant |
+| Send lottery win and loss notifications and owner waitlist notifications | Notification |
+| Send reservation confirmations and cancellations | Entrant |
 | Respect notification preferences | Lottery |
-| Record notifications for review | Reservation |
+| Record every notification in the admin log | Reservation |
 |  | NotificationLog |
 |  | NotificationRepository |
 |  | NotificationLogRepository |
 
-### CampsiteSearch
+### ReservationNotices
 
 | Responsibilities | Collaborators |
 |---|---|
-| Search campsite listings by text | Campsite |
-| Filter by location, date, and guest count | CampsiteRepository |
-| Return matching summaries | AvailabilitySchedule |
-|  | Entrant |
+| Notify the entrant when a reservation is cancelled or rejected | ReservationRecordRepository |
+|  | NotificationService |
+|  | Reservation |
+
+### PushNotifier
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show new notifications as Android push notifications and open Alerts when tapped | Notification |
+| Remember which notifications were already shown | PushNotificationListener |
 
 ### CampsiteQrCode
 
@@ -269,14 +281,14 @@
 | Generate a unique QR code linked to a campsite | Campsite |
 | Decode a scanned campsite link | CampsiteRepository |
 | Open campsite details | CampsiteDetailScreen |
-|  | Entrant |
+|  | ScanCampsiteScreen |
 
 ### DeviceId
 
 | Responsibilities | Collaborators |
 |---|---|
 | Generate and retain an installation-specific identifier | Entrant profile |
-| Identify the entrant without a username and password | UserRole |
+| Identify the user without a username and password | UserRole |
 |  | MainActivity |
 
 ### ReservationCsv
@@ -291,17 +303,35 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Remove an owner who violates app policy | UserAccountRepository |
-| Handle associated roles, lotteries, reservations, campsites, and images | OwnerRepository |
-|  | CampsiteRepository |
+| Remove their owner role and profile, cancel their lotteries and upcoming reservations, and delete their campsites and campsite images | OwnerRepository |
+| Refuse to remove an admin | CampsiteRepository |
 |  | ReservationRecordRepository |
 |  | LotteryCancellation |
-|  | ImageRepository |
+|  | CampsiteImageStorage |
+
+### EntrantRemovalService
+
+| Responsibilities | Collaborators |
+|---|---|
+| Delete an entrant's profile | UserAccountRepository |
+| Cancel their upcoming reservations and take them off open waiting lists | EntrantRepository |
+|  | ReservationRecordRepository |
+|  | LotteryWaitlistRemoval |
+
+### Image uploads (CampsiteImageUpload, ProfileImageUpload, CampsiteImageStorage)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Upload, replace and remove campsite images and entrant profile images | Campsite |
+| Download and delete campsite images for admin browsing and removal | Entrant profile |
+|  | Admin |
+|  | Firebase Storage |
 
 ### SharedProfileSaver
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save shared contact details to entrant and owner profiles | EntrantRepository |
+| Save shared contact details to both profiles for a user with both roles | EntrantRepository |
 |  | OwnerRepository |
 |  | Entrant profile |
 |  | Owner profile |
@@ -311,77 +341,94 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Validate message text | Message |
-| Check reservation conversation participants | Reservation |
+| Check who can message about a reservation | Reservation |
 | Select and label messages for display | ChatScreen |
 
 ### ReviewRules
 
 | Responsibilities | Collaborators |
 |---|---|
-| Check review conditions | Review |
-| Calculate average ratings | Reservation |
-|  | ReviewScreen |
+| Validate ratings and review text | Review |
+| Calculate average ratings | ReviewScreen |
+|  | AdminReviewsViewModel |
 
 ### ReservationFilters
 
 | Responsibilities | Collaborators |
 |---|---|
-| Classify and filter reservations for display | Reservation |
-|  | Reservation screens |
+| Sort reservations into active, past and cancelled | Reservation |
+|  | MyReservationsScreen |
+|  | OwnerReservationsScreen |
 
-# Controllers
-
-### CampsiteDetailsController
+### ReserveRules
 
 | Responsibilities | Collaborators |
 |---|---|
-| Display campsite details, map location, reviews, availability, and lottery information | Campsite |
+| Group a win's campsite offers, check the booking period, pick first and last nights, and decide when Reserve is allowed | CampsiteOffer |
+| Build the stay summary with nights and price | StayNights |
+|  | ReserveScreen |
+|  | MyWinsScreen |
+
+### Form validation (LotteryForm, CampsiteValidation, ProfileValidation)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Validate lottery dates, winner count and capacity | Lottery |
+| Validate campsite text, coordinates, occupancy and price | Campsite |
+| Validate profile email and phone | Entrant profile |
+
+# Controllers (screens)
+
+### CampsiteDetailsController (CampsiteDetailScreen, CampsiteLotterySection)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Display campsite details, owner name, available dates, reviews and open lotteries | Campsite |
 | Handle joining and leaving a waiting list | CampsiteRepository |
-| Open campsite details from a scanned QR code | Lottery |
+| Open from a scanned QR code | OwnerRepository |
+|  | Lottery |
 |  | WaitingList |
 |  | ReviewRepository |
 |  | CampsiteQrCode |
 
-### CampsiteSearchController
+### CampsiteSearchController (CampsitesScreen)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Collect search text and filters | CampsiteSearch |
-| Display matching campsite summaries | Campsite |
-|  | CampsiteRepository |
+| Collect search text and filters (location, check-in and check-out dates, guests) | Campsite |
+| Display matching campsite summaries | CampsiteRepository |
 
-### OwnerCampsiteController
+### OwnerCampsiteController (MyCampsitesScreen, RegisterCampsiteScreen, EditCampsiteScreen, OwnerCampsiteDetailScreen)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Collect and validate campsite details and availability | Campsite |
-| Register, update, view, and list owned campsites | CampsiteRepository |
-| Display or download a campsite QR code | AvailabilitySchedule |
-| Display booked dates | ImageRepository |
-|  | CampsiteQrCode |
+| Collect and validate campsite details, map location, image and available dates | Campsite |
+| Register, update, view and list owned campsites | CampsiteRepository |
+| Display or download a campsite QR code | CampsiteImageUpload |
+| Display booked dates and the campsite's lotteries, and start an early draw | CampsiteQrCode |
 |  | ReservationRecordRepository |
+|  | LotteryDrawService |
 
-### LotteryController
+### LotteryController (LotteriesScreen, LotteryFormScreen, LotteryDetailScreen, SharedLottery)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Collect and validate lottery configuration | Lottery |
+| Collect and validate lottery configuration, including owners to invite | Lottery |
 | Create and update lotteries | LotteryRepository |
 | Display lottery status and waiting lists | WaitingList |
-| Initiate draws, redraws, and waitlist notifications | LotteryDrawService |
-|  | NotificationService |
+| Let invited owners accept or decline, and partner owners change their campsites | OwnerRepository |
+| Send waitlist notifications | NotificationService |
 
-### WinsController
+### WinsController (MyWinsScreen, ReserveScreen)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Display winning offers and available campsite dates | CampsiteOffer |
-| Handle a winner’s choice to reserve or decline | WinsRepository |
-| Require acknowledgement of campsite rules before reservation | AvailabilitySchedule |
-|  | Policy |
-|  | ReservationRepository |
+| Display each win with its campsites and booking period | CampsiteOffer |
+| Let a winner choose a campsite and nights from the free nights | WinsRepository |
+| Require acceptance of the campsite rules before reserving | ReserveRules |
+| Handle reserving or declining, then show the confirmation | NotificationService |
 
-### ReservationController
+### ReservationController (MyReservationsScreen, ReservationConfirmationScreen, OwnerReservationsScreen)
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -389,19 +436,29 @@
 | Handle cancellation and rejection | ReservationRecordRepository |
 | Show confirmations and provide downloadable CSV | ReservationFilters |
 |  | ReservationCsv |
-|  | NotificationService |
+|  | ReservationNotices |
 
-### ProfileController
+### NotificationsController (AlertsScreen, SentNotificationsScreen)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Display and update personal information and notification preferences | EntrantRepository |
-| Add, update, or remove a profile image | OwnerRepository |
-| Delete the entrant profile | ImageRepository |
-| Display app policy and guidelines | SharedProfileSaver |
-|  | Policy |
+| Show the entrant's notifications and the notifications on/off switch | Alert |
+| Show the owner the notifications they have sent | AlertRepository |
+|  | NotificationRepository |
+|  | EntrantRepository |
 
-### ReviewController
+### ProfileController (ProfileScreen, OwnerProfileScreen, AppPolicyScreen)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Display and update personal information | EntrantRepository |
+| Add, update or remove a profile image | OwnerRepository |
+| Delete the entrant profile | ProfileImageUpload |
+| Display app policy and guidelines | SharedProfileSaver |
+|  | EntrantRemovalService |
+|  | PolicySection |
+
+### ReviewController (ReviewScreen, CampsiteReviewSection)
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -410,7 +467,7 @@
 | Display average ratings | ReviewRules |
 |  | Reservation |
 
-### MessageController
+### MessageController (ChatScreen)
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -420,25 +477,26 @@
 |  | MessageRules |
 |  | Reservation |
 
-### AdminController
+### AdminController (AdminApp and its screens and view models)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Browse and remove campsites, profiles, and images | CampsiteRepository |
+| Browse and remove campsites, profiles and campsite images | CampsiteRepository |
 | Initiate owner removal | EntrantRepository |
-| Display notification and message logs | ImageRepository |
-| Remove ratings and reviews | OwnerRemovalService |
+| Display notification and message logs | OwnerRepository |
+| Remove ratings and reviews | CampsiteImageStorage |
+|  | OwnerRemovalService |
 |  | NotificationLogRepository |
 |  | MessageLogRepository |
 |  | ReviewRepository |
 
 # Persistence
 
-### EntrantRepository, OwnerRepository, and UserAccountRepository
+### EntrantRepository, OwnerRepository and UserAccountRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Persist and retrieve profiles | Entrant profile |
+| Persist and retrieve profiles, and look up any owner by ID | Entrant profile |
 | Read and update role data | Owner profile |
 |  | UserRole |
 |  | Firebase Firestore |
@@ -447,27 +505,36 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create, retrieve, update, and delete campsites | Campsite |
-| Retrieve an owner’s campsites | CampsiteOwner |
+| Create, retrieve, update and delete campsites | Campsite |
+| Retrieve an owner's campsites | CampsiteOwner |
 |  | Firebase Firestore |
 
-### LotteryRepository
+### LotteryRepository (and LotteryDocuments)
 
 | Responsibilities | Collaborators |
 |---|---|
 | Persist lotteries and configuration updates | Lottery |
 | Persist waiting-list changes | WaitingList |
-| Persist and retrieve draws and results | LotteryResult |
-| Provide lottery updates | LotteryDrawService |
-|  | Firebase Firestore |
+| Persist invitations and partner owners' campsites | LotteryResult |
+| Persist and retrieve draws and results | LotteryDrawService |
+| Provide live lottery updates | Firebase Firestore |
 
-### WinsRepository and ReservationRepository
+### LotteryCancellation and LotteryWaitlistRemoval
 
 | Responsibilities | Collaborators |
 |---|---|
-| Retrieve winning offers and record responses | LotteryResult |
-| Support reservation of an eligible offer | CampsiteOffer |
-|  | AvailabilitySchedule |
+| Close every lottery of a removed owner | OwnerRemovalService |
+| Take a removed entrant off open waiting lists | EntrantRemovalService |
+|  | LotteryRepository |
+|  | Firebase Firestore |
+
+### WinsRepository
+
+| Responsibilities | Collaborators |
+|---|---|
+| Retrieve an entrant's wins as campsite offers with free nights | Lottery |
+| Reserve one campsite from a win, booking each night once | CampsiteOffer |
+| Record a declined win | StayNights |
 |  | Reservation |
 |  | Firebase Firestore |
 
@@ -476,43 +543,35 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Save and retrieve reservations | Reservation |
-| Retrieve reservations for an entrant, owner, or campsite | Entrant |
-| Update reservation status | CampsiteOwner |
+| Retrieve reservations for an entrant, owner or campsite | Entrant |
+| Update reservation status and release booked nights | CampsiteOwner |
 |  | Firebase Firestore |
 
 ### ReviewRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save, retrieve, and remove ratings and reviews | Review |
+| Save, retrieve and remove ratings and reviews | Review |
 |  | Campsite |
 |  | Reservation |
 |  | Admin |
 |  | Firebase Firestore |
 
-### ImageRepository
-
-| Responsibilities | Collaborators |
-|---|---|
-| Store, retrieve, replace, and remove images | ImageAsset |
-| Support admin browsing and removal | Campsite |
-|  | Entrant profile |
-|  | Firebase Storage |
-
 ### MessageRepository and MessageLogRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Persist and retrieve reservation messages | Message |
+| Persist, retrieve and observe reservation messages | Message |
 | Persist and retrieve message logs | MessageLog |
 |  | Reservation |
 |  | Firebase Firestore |
 
-### NotificationRepository, NotificationLogRepository, and AlertRepository
+### NotificationRepository, NotificationLogRepository and AlertRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Persist and retrieve notifications and logs | Notification |
-| Supply alerts to the entrant UI | NotificationLog |
-|  | NotificationService |
+| Persist and retrieve notifications, by recipient or by sender | Notification |
+| Persist and retrieve notification logs | NotificationLog |
+| Supply alerts to the entrant UI | NotificationService |
+|  | Alert |
 |  | Firebase Firestore |
