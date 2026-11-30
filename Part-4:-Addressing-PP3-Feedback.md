@@ -28,7 +28,7 @@ This page lists each point raised in the TA's feedback on Project Part 3 (halfwa
 |---|---|
 | The demo did not highlight a minimum viable product / did not reflect the proposed halfway checkpoint. | The final demo walks through the completed user stories in the order a real user would meet them, so each closed issue can be seen working. |
 | Multiple versions of the application were shown, each with different requirements met and behavior. | Only one version of the app was demonstrated: a build of `main`, which contains everyone's merged work. No separate local or branch builds were used. |
-| Some requirements were not verifiable in the demo, namely navigation between main screens. | Navigation between all main screens is now available and shown in the demo, through each role's navigation bar and buttons. Navigation is also covered by intent tests. |
+| Some requirements were not verifiable in the demo, namely navigation between main screens. | Navigation between all main screens is now available and shown in the demo, through each role's navigation bar and buttons. |
 
 ## Tool use and version control
 
